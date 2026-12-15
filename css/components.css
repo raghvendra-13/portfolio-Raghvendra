@@ -681,7 +681,7 @@
   position: absolute;
   top: 0.9rem;
   left: 1rem;
-  z-index: 2;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -689,6 +689,8 @@
   letter-spacing: 0.08em;
   color: var(--text-secondary);
   background: rgba(7, 7, 9, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   padding: 0.3rem 0.65rem;
   border-radius: var(--radius-full);
@@ -703,19 +705,46 @@
 }
 
 .hero-3d-container {
+  position: relative;
   width: 100%;
   height: 100%;
-  cursor: grab;
+  overflow: hidden;
+  cursor: pointer;
 }
 
-.hero-3d-container:active {
-  cursor: grabbing;
+.hero-portrait-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1.04);
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-portrait-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, transparent 45%, rgba(7, 7, 9, 0.58) 100%),
+    linear-gradient(180deg, rgba(7, 7, 9, 0.28) 0%, transparent 22%, transparent 72%, rgba(7, 7, 9, 0.72) 100%);
+  box-shadow: inset 0 0 36px rgba(52, 211, 153, 0.14);
 }
 
 .hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   display: block;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
 .hero-3d-hint {
@@ -723,10 +752,13 @@
   bottom: 0.85rem;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 3;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--text-secondary);
   background: rgba(7, 7, 9, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   padding: 0.28rem 0.75rem;
   border-radius: var(--radius-full);
