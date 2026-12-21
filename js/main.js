@@ -14,6 +14,7 @@ import { initKineticText } from "./kinetic-text.js";
 import { initBookShowcase } from "./book-showcase.js";
 import { initHoloCard } from "./holo-card.js";
 import { initBestsellerBooks } from "./bestseller-books.js";
+import { initSketchbook } from "./sketchbook.js";
 import { initTerminal } from "./terminal.js";
 import { initSkills } from "./skills.js";
 import { initProjects } from "./projects.js";
@@ -52,6 +53,7 @@ async function initApp() {
   initProjects();
   initHoloCard({ variant: "ashen-one" });
   initBestsellerBooks();
+  initSketchbook({ assetBaseUrl: "/sketchbook/" });
   initGithub();
 
   renderProfileBindings();

@@ -1685,6 +1685,15 @@
   margin-top: auto;
 }
 
+.shader-showcase-block.shader-showcase-wide {
+  grid-column: 1 / -1;
+}
+
+.shader-showcase-block .shader-sketchbook-frame {
+  height: clamp(540px, 74vh, 760px);
+  background: #ece7dc;
+}
+
 .shader-showcase-header {
   display: flex;
   align-items: flex-end;

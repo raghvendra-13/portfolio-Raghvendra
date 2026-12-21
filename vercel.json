@@ -33,7 +33,7 @@
       ]
     },
     {
-      "source": "/(assets|css|js|3d-assets|landing-pages)/(.*)",
+      "source": "/(assets|css|js|3d-assets|landing-pages|sketchbook)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

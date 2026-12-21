@@ -237,7 +237,8 @@
     padding: 1.2rem;
   }
 
-  .shader-frame {
+  .shader-frame,
+  .shader-showcase-block .shader-sketchbook-frame {
     height: 420px;
   }
 

@@ -15,6 +15,8 @@
   <meta property="og:title" content="Raghvendra Pratap Singh — Software Engineer Portfolio" />
   <meta property="og:description" content="Turning Ideas Into Intelligent Digital Experiences. Explore projects, Python & frontend skills, and interactive developer studio." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://portfolio-raghvendra-pi.vercel.app/" />
+  <link rel="canonical" href="https://portfolio-raghvendra-pi.vercel.app/" />
 
   <!-- Favicon & PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -389,28 +391,6 @@
           </div>
 
         </div>
-
-        <!-- Hero Interactive Field Manuals Showcase (ThreeUI BestsellersBookShowcase) -->
-        <div class="hero-book-showcase hero-enter" id="hero-book-showcase" style="--enter-delay: 0.3s;">
-          <div class="hero-book-header">
-            <div class="hero-book-title-group">
-              <span class="hero-book-kicker font-mono">INTERACTIVE FIELD LIBRARY // THREEUI</span>
-              <h2 class="hero-book-title">Tools for Thought — AI Engineering Field Manuals</h2>
-            </div>
-            <div class="hero-book-controls">
-              <span class="hero-book-spec font-mono hide-mobile">Newsreader &middot; #7AC290</span>
-              <span class="shader-state-pill font-mono state-loading" id="book-state-pill">LOADING</span>
-              <button class="btn btn-glass btn-sm" id="book-expand-btn" type="button">Expand Library</button>
-            </div>
-          </div>
-
-          <div class="shader-frame hero-book-frame" id="book-showcase-frame"></div>
-
-          <div class="hero-book-footer font-mono">
-            <span>Interactive: Hover a manual for parallax depth &middot; Click any volume to read field notes &amp; prompts</span>
-            <span>BestsellersBookShowcase &middot; Codex / Claude Code / Cursor</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -500,6 +480,31 @@
             <div class="shader-showcase-footer font-mono">
               <span>Drag to rotate &middot; Click cover to open &middot; Switch editions below</span>
               <span>BestsellerBooks</span>
+            </div>
+          </div>
+
+          <div class="shader-showcase-block shader-showcase-wide reveal delay-2" id="sketchbook-showcase">
+            <div class="shader-showcase-header">
+              <div>
+                <span class="shader-kicker font-mono">DOM + CSS 3D // THREEUI</span>
+                <h3 class="shader-showcase-title">Singapore Sketchbook — Interactive Folio</h3>
+                <p class="shader-showcase-desc">
+                  Paper sketchbook with nested-strip page curls, direct dragging, subtle 3D tilt, zoom controls, and a movable magnifying glass.
+                </p>
+              </div>
+              <div class="shader-showcase-controls">
+                <span class="shader-state-pill font-mono state-loading" id="sketchbook-state-pill">LOADING</span>
+                <button class="btn btn-glass btn-sm" id="sketchbook-replay-btn" type="button">
+                  <span>Replay Riffle</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="shader-frame shader-sketchbook-frame" id="sketchbook-shader-frame"></div>
+
+            <div class="shader-showcase-footer font-mono">
+              <span>Drag the page to turn &middot; Drag the glass across it &middot; Double-click to reset zoom</span>
+              <span>Sketchbook</span>
             </div>
           </div>
         </div>
@@ -758,21 +763,6 @@
   <div class="copy-feedback-toast" id="copy-toast" role="status" aria-live="polite">Copied to clipboard!</div>
 
   <!-- Scripts -->
-  <script type="module">
-    import "./js/main.js";
-    window.__esModulesLoaded = true;
-  </script>
-  <script>
-    // Universal fallback: If opened via file:// where ES modules are blocked by browser CORS
-    window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(() => {
-        if (!window.__esModulesLoaded) {
-          const script = document.createElement("script");
-          script.src = "./js/bundle.js";
-          document.body.appendChild(script);
-        }
-      }, 100);
-    });
-  </script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
