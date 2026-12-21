@@ -324,7 +324,13 @@ function renderProfileBindings() {
 
   linkTargets.forEach(([id, href]) => {
     const el = document.getElementById(id);
-    if (el && href) el.href = href;
+    if (!el) return;
+    if (href) {
+      el.href = href;
+      el.style.display = "";
+    } else {
+      el.style.display = "none";
+    }
   });
 }
 

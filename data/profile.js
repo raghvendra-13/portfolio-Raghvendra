@@ -16,9 +16,9 @@ export const profileData = {
 
   // Hero Copy
   headlineLead: "Turning Ideas Into",
-  headlineAccent: "Intelligent Digital Experiences.",
+  headlineAccent: "Clean, Practical Software.",
   supportingText:
-    "I build modern digital experiences, explore technology, solve problems, and continuously transform ideas into meaningful solutions.",
+    "BCA student focused on frontend engineering and Python—building fast web interfaces, solving practical problems, and sharpening CS fundamentals.",
 
   // Foundation bio
   bio: "I'm Raghvendra Pratap Singh, a BCA student and aspiring software engineer who enjoys building practical web experiences, exploring Python, solving problems, and continuously improving my engineering fundamentals.",
@@ -38,7 +38,7 @@ export const profileData = {
   // System HUD telemetry
   systemInfo: {
     osName: "RAGHVENDRA.OS",
-    version: "v3.0.0",
+    version: "v2.6.4",
     status: "AVAILABLE FOR COLLABORATION",
     role: "STUDENT | FRONTEND DEVELOPER",
     environment: "BCA / CS FOUNDATION",
@@ -49,13 +49,12 @@ export const profileData = {
   links: {
     github: "https://github.com/raghvendra-13",
 
-    // EDITABLE: Add your LinkedIn profile URL below
-    linkedin: "https://linkedin.com/in/YOUR-LINKEDIN-USERNAME",
+    // Add your LinkedIn URL here when ready (hidden automatically while empty)
+    linkedin: null,
 
-    // EDITABLE: Add your contact email address below
-    email: "raghvendra.dev@example.com",
+    email: "kundanrajput67890@gmail.com",
 
-    // EDITABLE: Set path to your resume PDF file
+    // Add path to your resume PDF file when ready
     resumeUrl: "#resume-placeholder"
   },
 
@@ -117,41 +116,9 @@ export const profileData = {
         "Designed heuristic and pattern-matching pipelines in Python to explore detection of spam emails, suspicious calls, and potentially harmful or virus-related digital content.",
       highlights: ["Python", "Heuristic Filtering", "Pattern Matching", "Security Concepts"],
       featured: false
-    },
-    {
-      id: "college-recognition",
-      type: "ACHIEVEMENT",
-      period: "[Add year]",
-      title: "[Add exact achievement here]",
-      organization: "College-Level Recognition",
-      description:
-        "Honored with college-level recognition for technical excellence and dedicated project demonstration.",
-      highlights: ["College Level", "Technical Demonstration"],
-      isPlaceholder: true,
-      featured: false
     }
   ],
 
-  // College-Level Achievement (Preserved for compatibility & direct binding)
-  achievement: {
-    category: "COLLEGE LEVEL AWARD",
-    badge: "RECOGNITION",
-    title: "[Add exact achievement here]",
-    recognition: "College Level",
-    year: "[Add year]",
-    description:
-      "Honored with a college-level recognition for technical excellence and dedicated project demonstration.",
-    isPlaceholder: true
-  },
-
-  // Developer Humor & Status Snippets
-  humorQuotes: [
-    "STATUS: Building something... Probably.",
-    "BUGS: They're features until proven otherwise.",
-    "COFFEE: Optional. Debugging: Not optional.",
-    "git commit -m 'Fixed it for real this time'"
-  ],
-
   // Footer closing statement
-  footerQuote: "Crafted with clean code, curiosity, and relentless problem-solving."
+  footerQuote: "Built with plain HTML, CSS, JavaScript, and curiosity."
 };

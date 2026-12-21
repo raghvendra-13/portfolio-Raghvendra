@@ -24,15 +24,12 @@
   }
 }
 
-/* Bold Luminous Gradient Text (Emerald -> Mint -> Amber) */
+/* Refined Emerald -> Mint Gradient Accent */
 .gradient-text {
-  background: linear-gradient(120deg, #34D399 0%, #A7F3D0 46%, #F59E0B 100%);
-  background-size: 180% auto;
+  background: linear-gradient(120deg, #34D399 0%, #6EE7B7 55%, #A7F3D0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.22));
-  animation: gradientFlow 8s ease infinite;
 }
 
 @keyframes gradientFlow {
@@ -274,38 +271,23 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. CYBERPUNK INTERACTIVE HOLOGRAPHIC CURSOR SYSTEM
+   3. MINIMAL GPU-COMPOSITED CUSTOM CURSOR SYSTEM
    -------------------------------------------------------------------------- */
-.cyber-cursor-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9997;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
 .modern-cursor-dot,
 .cyber-cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  margin-left: -3.5px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  margin-left: -3px;
   border-radius: 50%;
-  background: #FFFFFF;
-  box-shadow:
-    0 0 6px #FFFFFF,
-    0 0 14px #00E5FF,
-    0 0 26px rgba(0, 229, 255, 0.85);
+  background: #FAFAFA;
   pointer-events: none;
   z-index: 10000;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.16s ease;
   will-change: transform, opacity;
 }
 
@@ -318,147 +300,76 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 38px;
-  height: 38px;
-  margin-top: -19px;
-  margin-left: -19px;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  margin-left: -17px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, rgba(0, 229, 255, 0.06) 0%, rgba(168, 85, 247, 0.04) 70%, transparent 100%);
-  box-shadow:
-    0 0 18px rgba(0, 229, 255, 0.28),
-    inset 0 0 12px rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: transparent;
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
   transition:
-    width 0.28s var(--ease-out-expo),
-    height 0.28s var(--ease-out-expo),
-    margin 0.28s var(--ease-out-expo),
-    background 0.25s ease,
-    box-shadow 0.25s ease,
-    opacity 0.22s ease;
-  will-change: transform, width, height, opacity;
-}
-
-/* Cyan -> Electric Purple Gradient Border Ring */
-.cyber-cursor-ring::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from 0deg, #00E5FF, #A855F7, #FFFFFF 55%, #00E5FF);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: cyberRingSpin 4s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes cyberRingSpin {
-  to { transform: rotate(360deg); }
+    opacity 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+  will-change: transform, opacity;
 }
 
 .cyber-cursor-label {
-  position: relative;
-  z-index: 1;
-  font-size: 0.56rem;
-  font-weight: 700;
+  font-size: 0.52rem;
+  font-weight: 600;
   letter-spacing: 0.1em;
-  line-height: 1.15;
-  text-align: center;
-  color: #FFFFFF;
-  text-shadow: 0 0 10px rgba(0, 229, 255, 0.9), 0 0 18px rgba(168, 85, 247, 0.7);
+  color: #FAFAFA;
   opacity: 0;
-  transform: scale(0.65);
-  transition: opacity 0.2s ease, transform 0.25s var(--ease-out-expo);
-  padding: 0 6px;
+  transition: opacity 0.16s ease;
 }
 
-/* Generic interactive hover */
+/* Hover states use scale via CSS child/border to avoid layout thrashing */
 .modern-cursor-ring.cursor-hover {
-  width: 46px;
-  height: 46px;
-  margin-top: -23px;
-  margin-left: -23px;
-  box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+  border-color: rgba(52, 211, 153, 0.72);
+  background: rgba(52, 211, 153, 0.06);
 }
 
-/* Navigation Hover: subtle expansion + holographic highlight */
 .modern-cursor-ring.cursor-nav-hover {
-  width: 48px;
-  height: 48px;
-  margin-top: -24px;
-  margin-left: -24px;
-  background: radial-gradient(circle, rgba(0, 229, 255, 0.14) 0%, rgba(168, 85, 247, 0.1) 100%);
-  box-shadow:
-    0 0 22px rgba(0, 229, 255, 0.42),
-    0 0 36px rgba(168, 85, 247, 0.25);
+  border-color: rgba(110, 231, 183, 0.8);
+  background: rgba(52, 211, 153, 0.08);
 }
 
-/* Button Hover: glowing orb, border shifts cyan -> electric purple */
 .modern-cursor-ring.cursor-magnetic {
-  width: 56px;
-  height: 56px;
-  margin-top: -28px;
-  margin-left: -28px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, rgba(0, 229, 255, 0.1) 65%, transparent 100%);
-  box-shadow:
-    0 0 28px rgba(168, 85, 247, 0.55),
-    inset 0 0 16px rgba(168, 85, 247, 0.35);
+  border-color: rgba(245, 158, 11, 0.72);
+  background: rgba(245, 158, 11, 0.08);
 }
 
-.modern-cursor-ring.cursor-magnetic::before {
-  padding: 2px;
-  background: linear-gradient(135deg, #A855F7 0%, #C084FC 50%, #00E5FF 100%);
-}
-
-/* Project Card Hover: large circular holographic lens + "VIEW PROJECT" */
 .modern-cursor-ring.cursor-card-hover {
-  width: 90px;
-  height: 90px;
-  margin-top: -45px;
-  margin-left: -45px;
-  background: radial-gradient(circle, rgba(0, 229, 255, 0.22) 0%, rgba(168, 85, 247, 0.2) 70%, rgba(7, 7, 9, 0.55) 100%);
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  margin-left: -30px;
+  border-color: rgba(52, 211, 153, 0.75);
+  background: rgba(7, 7, 9, 0.78);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  box-shadow:
-    0 0 32px rgba(0, 229, 255, 0.45),
-    0 0 48px rgba(168, 85, 247, 0.35),
-    inset 0 0 18px rgba(255, 255, 255, 0.12);
-}
-
-.modern-cursor-ring.cursor-card-hover::before {
-  padding: 1.8px;
-  background: conic-gradient(from 0deg, #00E5FF, #FFFFFF 25%, #A855F7 60%, #00E5FF);
 }
 
 .modern-cursor-ring.cursor-card-hover .cyber-cursor-label {
   opacity: 1;
-  transform: scale(1);
 }
 
-/* Soft neon glow applied to the hovered .project-card */
 .project-card.cyber-card-neon {
-  border-color: rgba(0, 229, 255, 0.55) !important;
+  border-color: rgba(52, 211, 153, 0.42) !important;
   box-shadow:
-    0 24px 55px -16px rgba(0, 0, 0, 0.85),
-    0 0 34px -6px rgba(0, 229, 255, 0.38),
-    0 0 54px -12px rgba(168, 85, 247, 0.32) !important;
+    0 20px 44px -18px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(52, 211, 153, 0.16) !important;
 }
 
-/* Active Click Compression */
 .modern-cursor-ring.cursor-clicking {
-  width: 28px !important;
-  height: 28px !important;
-  margin-top: -14px !important;
-  margin-left: -14px !important;
-  box-shadow:
-    0 0 28px #00E5FF,
-    0 0 42px rgba(168, 85, 247, 0.8) !important;
+  border-color: rgba(250, 250, 250, 0.9) !important;
+  background: rgba(52, 211, 153, 0.14) !important;
 }
 
 /* --------------------------------------------------------------------------

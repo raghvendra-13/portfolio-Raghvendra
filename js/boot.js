@@ -7,11 +7,9 @@
 import { soundFx } from "./audio.js";
 
 export function initBootSequence() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.dispatchEvent(new CustomEvent("portfolio:boot-complete"));
-    return;
-  }
-  playBootLoader(false);
+  // Show the portfolio immediately on load without an artificial splash delay.
+  // The boot animation remains available on demand via window.replayBootAnimation().
+  window.dispatchEvent(new CustomEvent("portfolio:boot-complete"));
 }
 
 let activeBootRaf = null;

@@ -116,7 +116,7 @@ export function initHoloCard({ variant = "ashen-one" } = {}) {
         hostVisible = entry ? entry.isIntersecting : true;
         syncState();
       },
-      { rootMargin: "80px" }
+      { rootMargin: "240px" }
     );
     observer.observe(host);
   }

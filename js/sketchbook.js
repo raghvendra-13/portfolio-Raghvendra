@@ -46,7 +46,7 @@ export function initSketchbook({
     iframe.title = "Interactive Singapore sketchbook";
     iframe.srcdoc = documentSource;
     iframe.setAttribute("sandbox", "allow-scripts");
-    iframe.loading = "eager";
+    iframe.loading = "lazy";
 
     iframe.addEventListener("load", () => {
       if (iframe !== iframeEl) return;
@@ -70,5 +70,19 @@ export function initSketchbook({
     });
   }
 
-  mountIframe();
+  // Defer downloading the 14+ MB of sketchbook plates until the visitor scrolls near
+  if (typeof IntersectionObserver !== "undefined") {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry && entry.isIntersecting) {
+          observer.disconnect();
+          mountIframe();
+        }
+      },
+      { rootMargin: "350px 0px" }
+    );
+    observer.observe(host);
+  } else {
+    mountIframe();
+  }
 }
